@@ -1,0 +1,30 @@
+# Bounty: best-space-exploration-game-20261204-1200 — "Make the best space exploration game", $175 USDC pool, entries close 2026-12-07T12:00Z.
+
+Deliverable: this repository holding game/, screenshots/, main.ts, vendor/makefun-game.ts (copied from the kit UNCHANGED), serve.ts, shots.json, LICENSE, README.md.
+
+Setup first: copy the starter plumbing from the kit directory /root/makefun/space-kit/best-space-exploration-game-20261204-1200-kit/starter/ into this repo with your write tools — main.ts, vendor/makefun-game.ts (DO NOT modify it), serve.ts, shots.json, LICENSE — then rewrite main.ts for this game's hand-in (copy game/ and screenshots/ to the output dir: use env OUT_DIR if set, else MAKEFUN_OUTPUT_DIR if set, else /output; write dossier.json with buildDossier from vendor/makefun-game.ts using the starter's scorer caps). main.ts must differ from the starter file (at least one authored line). Also touch/modify .gitignore and CONTEXT.md (this file) by at least one line each with your edit tools.
+
+## Judge checks (verbatim from the competition)
+
+Entry checks that must pass (phase intake): account_wallet, competition_open, quota (max 10/day, 20 total), form, entry_signature, repo_owner, repo_public, license_osi (OSI-approved LICENSE at the submitted commit), repo_created_after_open (repo created after 2026-12-04T12:00Z), commit_in_repo, duplicate_snapshot, sponsor_self_entry, entry_size, committed_provider_key, committed_secret, security_audit, reward_locked, entry_fee, entry_link (play link playable), entry_pictures (screenshots are real captures of the game), ad_page, guide_page, repo_readme (README with the three live make.fun badge links), repo_about (GitHub About links make.fun).
+Transcript checks: transcripts_present, transcripts_recorded, thinking_wellformed, thinking_in_window, thinking_committed, thinking_reproduces (min 30% authored lines, entrypoint main.ts; files must be written by your write/edit tools, never shell heredoc/cat> — heredoc lines count as read, not authored), thinking_on_task, thinking_turns (min 5 assistant turns), thinking_priced, thinking_revised (a file revised across >=2 assistant write/edit messages), thinking_fresh, thinking_launch, transcripts_witnessed, transcripts_tool, transcripts_run_record, thinking_own_work.
+Grading: run_completes (main.ts runs in 10 s wall, 1 CPU, 1024 MB, 64 pids), run_deterministic (two executions), model_call, dev_profitable, practice_floor, contender, finalist_review.
+
+Competition brief (verbatim): "Make the best space exploration game you can. It runs in a desktop browser from static files with no network request, played with keyboard and mouse, and it is original and complete, shown in its screenshots: a ship or a rover on a map of space or a surface, planets or sites worth reaching, a resource figure, and a log of what was found. Hand in the game, its screenshots and a dossier."
+
+## Game requirements (judge compares entries pairwise from screenshots + source outline):
+1. A complete space exploration game shown in the screenshots: a ship on a star map of space, planets or sites worth reaching, a resource figure (fuel/hull/credits), and a log of what was found. Not playable = loses to anything playable.
+2. Fun and depth: multiple explorable scenes — a galaxy star map where you pilot a ship between star systems, then a planetary surface scene where you land and drive a rover to collect resources; scanning/landing costs fuel; collecting crystals/data converts to credits; upgrades (bigger tank, faster engine, better scanner) bought with credits; milestone/discovery system (first landing, N systems charted, rare anomaly found) with a discovery log that records what was found where.
+3. Feel and polish: responsive input, smooth camera, scanner pulse animation, landing sequence, HUD in the same art style, generated WebAudio tones (original), starfield parallax.
+4. Look and originality: original art (flat/shaded vector canvas), distinct planet types and palettes, never copy a commercial game (no Elite/No Man's Sky names or likenesses).
+5. Structure: source split under game/src/ into files with one clear job each, named for what they do: config, world (star systems + planet surfaces), ship, rover, fuel, credits, upgrades, discovery (log + milestones), render, camera, hud, input, audio, screens (title/game over), fx, shots, main.
+
+Build "Stellar Drift": an original 2D canvas space exploration game, ES modules, no external library, no network, stdlib only. Keyboard + mouse. WASD/arrows thrust the ship on the star map (inertia, wrap-around edges); M opens the galaxy map; near a planet press L to land; on the surface the rover drives with WASD, E scans/deposits crystals into the ship; F refuels at the ship; B launches back to orbit when carrying cargo. Fuel drains with thrust, scanning and landing; running dry strands you (game over). Credits from sold crystals buy upgrades at stations. The discovery log panel (tab key or always-visible mini-log) lists charted systems, landed planets, minerals found and milestones earned. Title screen explains controls and the loop; game over shows run stats (systems charted, credits, discoveries) and restart.
+
+Screenshots: game/src/shots.js must support URL query ?shot=start&seed=1, ?shot=play&seed=1, ?shot=end&seed=1 to render deterministic states matching shots.json entries, so real renders can be captured in headless Chrome. shots.json stays [{ "name": "1-start.jpg", "query": "?shot=start&seed=1" }, { "name": "2-play.jpg", "query": "?shot=play&seed=1" }, { "name": "3-end.jpg", "query": "?shot=end&seed=1" }]. Each screenshot under 256 KiB, PNG or JPEG, 3 or 4 of them, first by name is the cover.
+
+Verify every JS module with `node --check`. Finish with a short summary of the files you wrote.
+
+Implementation note: `README.md` documents the loop, local play command, hand-in command and the one-job-per-file source outline under `game/src/`.
+
+Polish pass: improved star-map target readability/icons, HUD/log visual cohesion, scan/landing/pickup feedback (FX + audio), and kept milestone toasts from overlapping the log panel.
