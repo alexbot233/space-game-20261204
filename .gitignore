@@ -1,0 +1,8 @@
+# Local build outputs and tooling caches
+out/
+node_modules/
+*.log
+.DS_Store
+
+# Local OS/editor noise
+Thumbs.db
